@@ -347,3 +347,40 @@ anilist:206401:1 → 2 条 HLS（繁體 + 原版）
 
 真网络：giriGiri 正常（`kitsu:7442:3` → `AttackonTitanS1/03.mp4`），anime1 当天 `521`（源站宕机），
 插件按设计只记一条 warn，不影响另一条线路。
+
+## 17. 0.1.0：星夜動漫（sn-video.com）严格季匹配
+
+站点是 Vite SPA，但数据全在自家子域的公开 JSON API 上（无 Cloudflare 挑战），媒体是 **mp4 直链**：
+
+```
+搜索  GET  cms.sn-video.com/api/public/search?q=<繁体片名>&page=1&per_page=15
+详情  GET  /public/posts/{id}                     → post.snvideo.start_episode / end_episode
+取流  POST /public/video-url  {post_id, episode}  → video-api.sn-video.com/player?data=…
+播放器 GET <player url>       → 1.5 s 后 location.href = video-forward-api…?data&dataKey
+转发  GET <forward url>       → 分钟级过期；DPlayer 页里的 window.PLAYER_CONFIG.url（两条镜像）
+媒体  GET <hls url>           → 206 video/mp4（ftypmp42，Range）
+```
+
+匹配上只有一处难点：**站点只认繁体片名**（实测 `進擊的巨人` 3 条、`進撃の巨人` 与 `Shingeki no Kyojin` 都是 0 条），
+所以片名一律取 TMDB 的 `zh-TW / zh-HK / zh-CN / ja-JP` 翻译与地区备用标题，再做繁简与异体折叠。
+
+季匹配按「严格版」落地，四条规则任一不满足就放弃该候选：
+
+| 情况 | 通过条件 |
+| --- | --- |
+| 站点标题带数字季号 | 与 TMDB 季号相等（`第2季 / 第二季 / S2 / Season 2 / 2nd Season` 都识别） |
+| 站点标题没有季号 | 只接受 TMDB 第 1 季（`season 0` 同样按第 1 季） |
+| 站点是非数字季（`Final Season`、`完結篇`） | 必须与 TMDB 该季季名互含 |
+| 集号 | 必须落在 `snvideo.start_episode..end_episode` 内 |
+
+由此得到的分歧（**这是设计选择，不是缺陷**）：
+
+```
+進擊的巨人 S1E1        → 命中 id 97（25 集）→ 2 条 mp4 镜像
+進擊的巨人 S4（Final Season）→ 站点拆成「完結篇 前篇 / 後篇」两条各 1 集，严格模式放弃，返回 0 条
+咒術迴戰 S2            → 站点「咒術迴戰 第二季」季号相等，命中
+```
+
+离线 12 项断言（`node --test test/snanime.test.mjs`）：折叠、基础片名、季标记解析、四种季匹配、候选挑选、
+`forwardFrom` 转义还原、`PLAYER_CONFIG` 取址去重、集号夹取。真实链 1 项（`SNANIME_LIVE=1`）：
+搜索 → 取流 → 播放器 → 转发 → PLAYER_CONFIG → MP4 Range 206 / `ftyp`，实测 15–18 秒。

@@ -1,0 +1,26 @@
+{
+  "name": "星夜動漫 · Nuvio 插件",
+  "version": "1",
+  "description": "StarNightAnime（sn-video.com）线路：动画与剧场版，mp4 直链（含备用镜像）。严格季匹配，不串季。",
+  "author": "skfunghk",
+  "scrapers": [
+    {
+      "id": "snanime",
+      "name": "星夜動漫",
+      "description": "星夜動漫第三方线路：走站点公开 JSON API（cms.sn-video.com），按 TMDB 繁体片名严格匹配季与集，返回 mp4 直链（双镜像）。",
+      "version": "0.1.0",
+      "filename": "snanime.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "zh"
+      ],
+      "formats": [
+        "mp4"
+      ]
+    }
+  ]
+}

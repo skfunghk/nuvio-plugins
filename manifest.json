@@ -78,6 +78,24 @@
       "formats": [
         "m3u8"
       ]
+    },
+    {
+      "id": "snanime",
+      "name": "星夜動漫",
+      "description": "星夜動漫（sn-video.com）线路：走站点公开 JSON API，按 TMDB 繁体片名严格匹配季与集，返回 mp4 直链（双镜像）。",
+      "version": "0.1.0",
+      "filename": "snanime/snanime.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "zh"
+      ],
+      "formats": [
+        "mp4"
+      ]
     }
   ]
 }

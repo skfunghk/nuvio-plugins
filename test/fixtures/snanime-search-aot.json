@@ -1,0 +1,93 @@
+[
+  {
+    "id": 97,
+    "title": "進擊的巨人",
+    "total_episodes": "25",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/01a724e7-2f53-4ca3-b3b1-4871373e6fce.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 1,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (720p)"
+    }
+  },
+  {
+    "id": 1309,
+    "title": "進擊的巨人 The Final Season 完結篇 後篇",
+    "total_episodes": "1",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/2871ff7e-b350-4b75-a3e5-7d9949a4c814.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 2,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (1080p)"
+    }
+  },
+  {
+    "id": 1181,
+    "title": "進擊的巨人 The Final Season 完結篇 前篇",
+    "total_episodes": "1",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/8a98b3e0-707a-47e2-b99c-af15831b46c8.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 2,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (1080p)"
+    }
+  },
+  {
+    "id": 712,
+    "title": "進擊的巨人 The Final Season/第四季",
+    "total_episodes": "28",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/085f97e4-65df-4f4b-abd6-23ef353696c5.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 2,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (1080p)"
+    }
+  },
+  {
+    "id": 171,
+    "title": "進擊的巨人  第三季",
+    "total_episodes": "22",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/b1c31bce-a848-4e64-8d6f-5ab4cd4e7be6.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 1,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (720p)"
+    }
+  },
+  {
+    "id": 98,
+    "title": "進擊的巨人  第二季",
+    "total_episodes": "12",
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/8085f564-b86a-4934-b491-dc9254813da4.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 1,
+      "name": "TV版／WEBRip",
+      "display_name": "TV版／WEBRip (720p)"
+    }
+  },
+  {
+    "id": 1694,
+    "title": "鏈鋸人－劇場版：蕾潔篇",
+    "total_episodes": 1,
+    "image_url": "http://cms.sn-video.com/storage/uploads/2026/01/75b6addc-3fb4-4e57-a49e-a9902d04fe6e.jpg",
+    "anime_status": "completed",
+    "anime_status_name": "已完結",
+    "quality": {
+      "id": 10,
+      "name": "劇場版",
+      "display_name": "劇場版 (1080p)"
+    }
+  }
+]

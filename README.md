@@ -58,6 +58,16 @@ Then open any film or episode: the source list shows a **看剧AI** group.
 
 To update the plugin later, refresh the repository.
 
+## Other entries in this repository
+
+`manifest.json` also lists the anime entries; each has its own folder, manifest and README.
+
+| Entry id | Site | Formats | Notes |
+|---|---|---|---|
+| `gimy` | gimytv.io | m3u8 | 单文件 `gimy/gimy.js`，按 TMDB 片名匹配，集数用 ani.zip 坐标 |
+| `kazumi` / `kazumi-experimental` | Kazumi 规则 + anime1.me | m3u8 / mp4 | 两条链路互不依赖 |
+| `snanime` | sn-video.com（星夜動漫） | mp4 | 公开 JSON API，**严格季匹配**，双镜像；见 `snanime/README.md` |
+
 ## How a TMDB id becomes a stream
 
 Nuvio passes only a TMDB id, a type (`movie` / `tv`) and, for series, a season and episode — never
